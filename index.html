@@ -1,47 +1,313 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Naokod</title>
-<meta name="description" content="Naokod conçoit et développe des logiciels. Éditeur de bonjour.run, des défis de course et de marche solidaires au profit des associations.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naokod, François Le Quéméner</title>
+<meta name="description" content="François Le Quéméner, CPTO freelance à Nantes. J'aide les entrepreneurs à faire émerger leur projet tech, du prototype au déploiement commercial.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1A1A1A">
+<style>
+/* VOICE: a senior freelancer's calling card, confident and plain
+   IDEA: the studio's workbench, real products laid on the table
+   PICTURE: the four products stacked as windows and a phone, with the founder's portrait
+   COLOUR and TYPE: white, ink #1A1A1A, orange #F2542D, green for live work; Tilt Warp titles, Inter text
+   LAYOUT: one page; hero, offer, projects, path, contact band, legal footer */
+@font-face{font-family:"Tilt Warp";src:url(fonts/tilt-warp.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Inter";font-weight:400;src:url(fonts/inter-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Inter";font-weight:500;src:url(fonts/inter-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Inter";font-weight:600;src:url(fonts/inter-600.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#1A1A1A;--orange:#F2542D;--green:#1E9E55;--paper:#fff;--soft:#F4F3EF;--line:#E4E2DD;--mute:#6B6863;--txt:#2E2C29}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+h1,h2,h3{font-family:"Tilt Warp",system-ui,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.01em}
+.lead{font-size:clamp(17px,1.6vw,19px);color:#3A3835;max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.line{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.ghost{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);color:#fff}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.top .logo img{height:24px;width:auto}
+.top nav{display:flex;align-items:center;gap:6px}
+.top nav a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px;color:#3A3835}
+.top nav a:hover{background:var(--soft);color:var(--ink)}
+.top nav .btn{min-height:40px;padding:0 16px;font-size:14px;margin-left:6px}
+@media(max-width:760px){.top nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(48px,7vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.who img{width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--ink)}
+.who b{display:block;font-weight:600}
+.who span{color:var(--orange);font-weight:600;font-size:15px}
+.hero h1{font-size:clamp(34px,4.2vw,52px);letter-spacing:-.015em}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero .lead{margin-top:20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.facts span{font-size:14px;font-weight:500;padding:6px 12px;border:1px solid var(--line);border-radius:8px;color:#3A3835}
+/* picture: the products on the table */
+.desk{position:relative;aspect-ratio:1/0.92;min-height:300px}
+.win{position:absolute;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 60px -28px rgba(0,0,0,.45)}
+.win::before{content:"";display:block;height:20px;background:var(--soft) radial-gradient(circle at 12px 50%,#D6D3CD 3.5px,transparent 4px),var(--soft);border-bottom:1px solid var(--line)}
+.win img{width:100%;height:calc(100% - 20px);object-fit:cover;object-position:top left}
+.w1{left:0;top:4%;width:72%;height:56%;transform:rotate(-3deg)}
+.w2{right:0;top:30%;width:70%;height:54%;transform:rotate(2deg);z-index:2}
+.w3{left:6%;bottom:0;width:58%;height:40%;transform:rotate(-1deg);z-index:1}
+.ph{position:absolute;right:4%;top:-2%;width:24%;aspect-ratio:480/983;border-radius:22px;overflow:hidden;z-index:3;box-shadow:0 0 0 5px var(--ink),0 26px 50px -20px rgba(0,0,0,.5)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.desk{max-width:560px;width:100%;margin:8px auto 0}}
+
+/* sections */
+.band{padding:clamp(56px,8vw,104px) 0}
+.band.soft{background:var(--soft)}
+.shead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:clamp(28px,4vw,44px)}
+.shead p{color:var(--mute);max-width:46ch}
+
+/* offer */
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px 28px;display:flex;flex-direction:column;gap:14px}
+.card .ic{width:46px;height:46px;border-radius:12px;background:var(--ink);display:grid;place-items:center;color:var(--orange)}
+.card .ic svg{width:22px;height:22px}
+.card .kind{font-size:13px;font-weight:600;color:var(--mute)}
+.card h3{font-size:24px}
+.card p{color:var(--txt)}
+.card.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card.main .ic{background:var(--orange);color:#fff}
+.card.main .kind{color:#F7A58F}
+.card.main p{color:#E6E3DD}
+@media(max-width:900px){.offer{grid-template-columns:minmax(0,1fr)}}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.proj{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;transition:transform .2s,box-shadow .2s}
+.proj:hover{transform:translateY(-3px);box-shadow:0 24px 50px -30px rgba(0,0,0,.35)}
+.proj .shot{aspect-ratio:16/9;background:var(--soft);padding:22px 22px 0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;gap:12px}
+.proj .shot .win{position:static;width:100%;height:100%;border-radius:10px 10px 0 0}
+.proj .shot .ph{position:static;width:26%;height:auto;border-radius:18px 18px 0 0;box-shadow:0 0 0 4px var(--ink);align-self:flex-end;margin-bottom:-12%}
+.proj .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj .row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.proj h3{font-size:26px}
+.proj .years{margin-left:auto;font-family:"Tilt Warp";font-size:16px;white-space:nowrap}
+.proj p{color:var(--txt)}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;white-space:nowrap;align-self:flex-start}
+.badge.done{background:var(--ink);color:#fff}
+.badge.live{background:#E2F4E9;color:#13693A}
+.badge.live i{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.proj .more{margin-top:auto;padding-top:6px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.proj .more svg{width:18px;height:18px;transition:transform .2s;color:var(--orange)}
+.proj:hover .more svg{transform:translateX(4px)}
+@media(max-width:820px){.projects{grid-template-columns:minmax(0,1fr)}}
+
+/* path */
+.path .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
+.path .cta{margin-top:24px}
+.tl{list-style:none;border-left:3px solid var(--orange);padding-left:26px;display:flex;flex-direction:column;gap:20px}
+.tl li{position:relative}
+.tl li::before{content:"";position:absolute;left:-34px;top:.45em;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--ink)}
+.tl li.now::before{background:var(--orange);box-shadow:none}
+.tl .y{font-family:"Tilt Warp";font-size:15px;color:var(--mute)}
+.tl b{display:block;font-weight:400;font-size:17px;margin-top:2px;color:#3A3835}
+.tl b strong{font-weight:600;color:var(--ink)}
+.tl span.d{color:var(--txt)}
+@media(max-width:820px){.path .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;padding:clamp(56px,8vw,96px) 0}
+.contact .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+.contact h2{font-size:clamp(32px,4.6vw,52px)}
+.contact h2 em{font-style:normal;color:var(--orange)}
+.contact p{color:#CFCBC4;margin-top:12px;max-width:48ch}
+
+/* footer */
+footer{padding:28px 0 40px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-direction:column;gap:14px}
+footer .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+footer img{height:18px;width:auto}
+details summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:44px;display:flex;align-items:center}
+details .legal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 32px;padding:8px 0 4px;color:#4A4743}
+details .legal b{display:block;color:var(--ink);margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-<header>
-  <h1>Naokod</h1>
-  <p class="lead">Conception et développement de logiciels.</p>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#accueil" aria-label="Naokod, accueil"><img src="img/naokod.svg" alt="Naokod" width="128" height="24"></a>
+    <nav aria-label="Navigation principale">
+      <a href="#offre">Offre</a>
+      <a href="#projets">Projets</a>
+      <a href="#parcours">Parcours</a>
+      <a class="btn dark js-mail" href="#contact">Me contacter</a>
+    </nav>
+  </div>
 </header>
 
 <main>
-  <section>
-    <h2>Activité</h2>
-    <p>Naokod est une société de développement logiciel basée à Nantes. Elle conçoit, développe et édite ses propres applications web et mobiles.</p>
-  </section>
+<section class="hero" id="accueil">
+  <div class="wrap">
+    <div>
+      <div class="who"><img src="img/francois.webp" alt="François Le Quéméner" width="56" height="56"><div><b>François Le Quéméner</b><span>CPTO freelance, Nantes</span></div></div>
+      <h1>Votre projet tech, <em>du prototype au déploiement commercial.</em></h1>
+      <p class="lead">Passionné par la tech et l'impact, j'ai cofondé deux startups et les ai menées jusqu'à leur acquisition.<br>Aujourd'hui, avec ma structure Naokod, j'aide les entrepreneurs à faire émerger leur projet tech, en restant les mains dans le produit.</p>
+      <div class="cta">
+        <a class="btn dark js-mail" href="#contact"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Discutons de votre projet</a>
+        <a class="btn line" href="https://www.linkedin.com/in/francoislequemener/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+      </div>
+      <div class="facts"><span>Plus de 15 ans dans la tech</span><span>2 startups acquises</span><span>Hybride ou full remote</span></div>
+    </div>
+    <div class="desk" aria-hidden="true">
+      <div class="win w1"><img src="img/gs-hero-800.webp" srcset="img/gs-hero-800.webp 800w, img/gs-hero-1200.webp 1200w, img/gs-hero.webp 1600w" sizes="(max-width:860px) 70vw, 400px" decoding="async" alt=""></div>
+      <div class="win w3"><img src="img/ft-hero-800.webp" srcset="img/ft-hero-800.webp 800w, img/ft-hero-1200.webp 1200w, img/ft-hero.webp 1600w" sizes="(max-width:860px) 70vw, 400px" decoding="async" alt=""></div>
+      <div class="win w2"><img src="img/ck-hero-800.webp" srcset="img/ck-hero-800.webp 800w, img/ck-hero-1200.webp 1200w, img/ck-hero.webp 1600w" sizes="(max-width:860px) 70vw, 400px" decoding="async" alt=""></div>
+      <div class="ph"><img src="img/br-p2.webp" alt=""></div>
+    </div>
+  </div>
+</section>
 
-  <section>
-    <h2>Produits</h2>
-    <h3><a href="https://bonjour.run">bonjour.run</a></h3>
-    <p>Des défis de course à pied et de marche solidaires : une association lance un défi, ses membres et sympathisants cumulent des kilomètres, et ces kilomètres animent une collecte de dons. Les dons sont encaissés par HelloAsso et reversés en totalité à l'association. Application web, Android et iOS.</p>
-  </section>
+<section class="band soft" id="offre">
+  <div class="wrap">
+    <div class="shead"><h2>Trois façons de travailler ensemble</h2></div>
+    <div class="offer">
+      <article class="card main">
+        <div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+        <span class="kind">Mission longue</span>
+        <h3>Concevoir et co-construire votre produit</h3>
+        <p>Je conçois et construis avec vous le produit tech qui concrétise votre vision de fondateur, des premiers entretiens utilisateurs à la mise en production.</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+        <span class="kind">Conseil</span>
+        <h3>Structurer votre stratégie produit</h3>
+        <p>J'accompagne les fondateurs dans la mise en place de leur stratégie produit et de leur organisation, pour avancer dans le bon ordre avec la bonne équipe.</p>
+      </article>
+      <article class="card">
+        <div class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <span class="kind">Ponctuel</span>
+        <h3>Débloquer un sujet pointu</h3>
+        <p>Un renfort technique ciblé pour répondre à une problématique précise&nbsp;: développement, infrastructure ou méthodologie.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-  <section>
-    <h2>Contact</h2>
-    <ul>
-      <li>Email : <span class="obf" data-v="cmYuZG9rb2FuQHRjYXRub2M=" data-link="mailto"></span></li>
-      <li><a href="https://www.linkedin.com/in/francoislequemener/">LinkedIn</a></li>
-    </ul>
-  </section>
+<section class="band" id="projets">
+  <div class="wrap">
+    <div class="shead"><h2>Expériences entrepreneuriales</h2></div>
+    <div class="projects">
+      <a class="proj" href="portfolio.html#fifty-truck">
+        <div class="shot"><div class="win"><img src="img/ft-hero-800.webp" srcset="img/ft-hero-800.webp 800w, img/ft-hero-1200.webp 1200w, img/ft-hero.webp 1600w" sizes="(max-width:820px) 92vw, 600px" decoding="async" alt="Fifty Truck, offres le long d'un corridor"></div></div>
+        <div class="body">
+          <div class="row"><h3>Fifty Truck</h3><span class="years">2017 – 2021</span></div>
+          <span class="badge done">Acquis par B2P Web</span>
+          <p>Remplir l'espace vide des camions déjà en route&nbsp;: plus de marge pour les transporteurs, moins de CO₂.</p>
+          <span class="more">Voir le projet<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a class="proj" href="portfolio.html#good-steps">
+        <div class="shot"><div class="win"><img src="img/gs-hero-800.webp" srcset="img/gs-hero-800.webp 800w, img/gs-hero-1200.webp 1200w, img/gs-hero.webp 1600w" sizes="(max-width:820px) 92vw, 600px" decoding="async" alt="Good Steps, parcours de diagnostic RSE"></div></div>
+        <div class="body">
+          <div class="row"><h3>Good Steps</h3><span class="years">2021 – 2025</span></div>
+          <span class="badge done">Acquis par Sami (groupe SGS)</span>
+          <p>Rendre la stratégie RSE accessible aux TPE et PME, du diagnostic à la feuille de route.</p>
+          <span class="more">Voir le projet<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a class="proj" href="portfolio.html#cockpit">
+        <div class="shot"><div class="win"><img src="img/ck-hero-800.webp" srcset="img/ck-hero-800.webp 800w, img/ck-hero-1200.webp 1200w, img/ck-hero.webp 1600w" sizes="(max-width:820px) 92vw, 600px" decoding="async" alt="Cockpit Agriculture, simulateur de poids de vente"></div></div>
+        <div class="body">
+          <div class="row"><h3>Cockpit Agriculture</h3><span class="years">Depuis 2025</span></div>
+          <span class="badge live"><i></i>En cours</span>
+          <p>Trouver le poids de vente optimal des porcs pour augmenter la marge des éleveurs.</p>
+          <span class="more">Voir le projet<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <a class="proj" href="portfolio.html#bonjour-run">
+        <div class="shot"><div class="ph"><img src="img/br-p1.webp" alt="bonjour.run, compte à rebours du défi"></div><div class="ph"><img src="img/br-p2.webp" alt="bonjour.run, kilomètres et collecte"></div><div class="ph"><img src="img/br-p3.webp" alt="bonjour.run, classement des équipes"></div></div>
+        <div class="body">
+          <div class="row"><h3>bonjour.run</h3><span class="years">Depuis 2025</span></div>
+          <span class="badge live"><i></i>En cours</span>
+          <p>Projet personnel de défis solidaires&nbsp;: chaque kilomètre couru fait avancer la collecte d'une association.</p>
+          <span class="more">Voir le projet<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band soft path" id="parcours">
+  <div class="wrap">
+    <div>
+      <h2>Parcours</h2>
+      <p class="lead" style="margin-top:16px">Ingénieur Arts et Métiers, lead développeur puis CTO, avant de cofonder deux startups à impact.</p>
+      <div class="cta">
+        <a class="btn dark" href="cv.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 13h4"/><path d="M10 17h4"/></svg>Voir mon CV</a>
+        <a class="btn line" href="CV-Francois-Le-Quemener.pdf" download>Télécharger le PDF</a>
+      </div>
+    </div>
+    <ol class="tl">
+      <li class="now"><span class="y">Depuis 2025</span><b>CPTO freelance, <strong>Naokod</strong></b><span class="d">Cockpit Agriculture, bonjour.run</span></li>
+      <li><span class="y">2021 – 2025</span><b>Cofondateur et CTO, <strong>Good Steps</strong></b><span class="d">Acquis par Sami (groupe SGS)</span></li>
+      <li><span class="y">2017 – 2021</span><b>Cofondateur et CTO, <strong>Fifty Truck</strong></b><span class="d">Acquis par B2P Web</span></li>
+      <li><span class="y">2013 – 2017</span><b>CTO, <strong>EP (Énergie Perspective)</strong></b><span class="d">Rénovation énergétique en B2B et B2C</span></li>
+      <li><span class="y">2009 – 2013</span><b>Lead développeur, <strong>Smile</strong> puis <strong>ASI</strong> pour l'ADEME</b><span class="d">Projets publics de grande envergure, bilan carbone des transporteurs</span></li>
+      <li><span class="y">2004 – 2009</span><b>Ingénieur Arts et Métiers, <strong>ICAM Nantes</strong></b></li>
+    </ol>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Un projet à faire <em>émerger&nbsp;?</em></h2>
+      <p>Parlons de votre produit, de votre étape et de ce dont vous avez besoin.</p>
+    </div>
+    <div class="cta" style="margin-top:0">
+      <a class="btn light js-mail" href="#contact"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="js-addr">contact [arobase] naokod.fr</span></a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/francoislequemener/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
-  <p>Naokod, EURL au capital de 1 000 € · SIRET 992 938 266 00010 · <a href="mentions-legales.html">Mentions légales</a></p>
+  <div class="wrap">
+    <div class="row"><img src="img/naokod.svg" alt="Naokod" width="96" height="18"><span>© 2026 Naokod</span></div>
+    <details id="mentions">
+      <summary>Mentions légales</summary>
+      <div class="legal">
+        <div><b>Éditeur</b>Naokod, EURL au capital de 1&nbsp;000&nbsp;€<br><span class="js-post">Siège social à Nantes (44)</span><br>RCS Nantes 992 938 266<br>TVA intracommunautaire FR03 992 938 266</div>
+        <div><b>Directeur de la publication</b>François Le Quéméner<br><span class="js-addr">contact [arobase] naokod.fr</span></div>
+        <div><b>Hébergeur</b>GitHub, Inc.<br>88 Colin P. Kelly Jr. Street<br>San Francisco, CA 94107, États-Unis</div>
+        <div><b>Données personnelles</b>Ce site ne dépose aucun cookie et ne collecte aucune donnée personnelle.</div>
+      </div>
+    </details>
+  </div>
 </footer>
 
-<noscript><style>.obf::after{content:"(activez JavaScript pour l'afficher)"}</style></noscript>
-<script src="obf.js"></script>
+<script>
+(function(){var a=["contact","naokod.fr"].join(String.fromCharCode(64));
+document.querySelectorAll(".js-mail").forEach(function(e){e.href="mailto:"+a});
+document.querySelectorAll(".js-addr").forEach(function(e){e.textContent=a});
+var p=["Ouest","l'","de","rue","42"].reverse().join(" ").replace("l' ","l'")+", "+["441","00"].join("")+" Nantes";
+document.querySelectorAll(".js-post").forEach(function(e){e.textContent=p});
+var m=document.getElementById("mentions");function o(){if(m&&location.hash==="#mentions"){m.open=true;m.scrollIntoView()}}o();addEventListener("hashchange",o);})();
+</script>
 </body>
 </html>
